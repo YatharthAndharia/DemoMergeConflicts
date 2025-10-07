@@ -1,0 +1,29 @@
+from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+
+app = FastAPI(
+    title="FastAPI Health Check API",
+    description="A simple FastAPI server with health check endpoint",
+    version="1.0.0"
+)
+
+@app.get("/")
+async def root():
+    """Root endpoint"""
+    return {"message": "Welcome to FastAPI Server"}
+
+@app.get("/health")
+async def health_check():
+    """Health check endpoint"""
+    return JSONResponse(
+        status_code=200,
+        content={
+            "status": "healthy",
+            "service": "FastAPI Server",
+            "message": "Service is running successfully"
+        }
+    )
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

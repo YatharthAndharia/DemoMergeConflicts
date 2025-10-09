@@ -24,6 +24,11 @@ async def health_check():
         }
     )
 
+@app.get("/greetings")
+async def greetings():
+    """Greetings endpoint"""
+    return {"message": "Hello, World!"}
+
 # add endponit to return server time
 @app.get("/time")
 async def server_time():

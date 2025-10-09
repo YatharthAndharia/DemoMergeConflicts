@@ -24,6 +24,11 @@ async def health_check():
         }
     )
 
+@app.get('/greetings')
+async def greetings():
+    """Greetings endpoint"""
+    return {"message": "Hello, welcome to the FastAPI Server!"}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)

@@ -24,6 +24,13 @@ async def health_check():
         }
     )
 
+# add endponit to return server time
+@app.get("/time")
+async def server_time():
+    """Endpoint to return server time"""
+    from datetime import datetime
+    return {"server_time": datetime.now().isoformat() + "Z"}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
